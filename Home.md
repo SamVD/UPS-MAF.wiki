@@ -1,6 +1,6 @@
 Welcome to the UPS-MAF wiki!
 
-[Missionary Aviation Fellowship](https://www.maf.org/) runs a Capstone Senior Project program where they partner with Colleges and Universities to give the students experience working on real-world engineering problems, and provide MAF with useful technology.
+[Missionary Aviation Fellowship](https://www.maf.org/) runs a program where they partner with Colleges and Universities to give the students experience working on real-world engineering problems, which also provides MAF with useful technology.
 
 Azusa Pacific University's 2018-2019 Systems Engineering Seniors are working on two of the projects, and this repository is for work to build a $50 device which will monitor voltage (9-30V) and current (+10 to -10 A) and send it to Victron Energy's VRM Portal (and that makes it available on Victron Energy's Android and iOS Apps, too!)
 
@@ -8,4 +8,4 @@ Azusa Pacific University's 2018-2019 Systems Engineering Seniors are working on 
 
 After you get Venus working, you may want to talk to the [[Texas Instruments INA260 on the I2C bus|ina260_on_i2c]].
 
-Future work to enable State of Charge (arguably _the_ reason to even have a Battery Monitor, such as the Victron Energy BMV-712) a future effort may swap the very easy to use TI INA260 for the TI BQ34Z100PWR-G1.  It is more work to design into a system, but when properly configured might offload the work of calculating the SoC.
+Future work to enable State of Charge (arguably _the_ reason to even have a Battery Monitor, such as the [[Victron Energy BMV-712|https://www.victronenergy.com/blog/2018/03/09/bmv-712-smart-new-instructional-videos/]]) may swap the very easy to use TI INA260 chip for the TI BQ34Z100PWR-G1.  It is more work to design into a system, but when properly configured might offload the work of calculating the SoC.
