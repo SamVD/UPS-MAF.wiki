@@ -61,10 +61,15 @@ strings vrmlogger-backlog.sqlite3
 shows interesting data that is stored in the local database
 
 ### last_boot_type
-I had a weird issue where on boot I had to manually create the file /tmp/last_boot_type and stop and start the vrmlogger service.  In /etc/rc.local I simply added:
+
+There might be an issue with vrmlogger.py and /tmp/last_boot_type.  (It could also be an issue with a changing IP address or MAC address due to ENC28J60.)
+
+It presents as everything running, an error in /var/log/vrmlogger/current that it can't read /tmp/last_boot_type, and data stacking up in /data/db/vrmlogger-backlog.sqlite3 and the site not contacting VRM.
+
+To work around it manually:
 ```
 svc -d /etc/service/vrmlogger
-touch /tmp/last_boot_type
+> /tmp/last_boot_type # create or empty file
 svc -u /etc/service/vrmlogger
 ```
 
