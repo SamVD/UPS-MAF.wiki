@@ -28,7 +28,56 @@ enable_uart=1
 Save the file, eject the card, and boot it on a Pi Zero, preferably with an FTDI cable connecting it to your computer.
 
 ## Configure the system
-###
+### ...
 
 
 ### install Venus
+
+## troubleshooting
+### Services
+
+```
+svstat /etc/service/v*
+```
+might show that vrmlogger and vedirect00 are running, and for how long.
+
+stop and start the vrmlogger service:
+```
+svc -d /etc/service/vrmlogger
+svc -u /etc/service/vrmlogger
+```
+
+### database
+```
+cd /data/db
+ls -l
+```
+
+is the database updated every minute/log interval?  if so you are getting data, but it isn't going to VRM yet.
+
+```
+strings vrmlogger-backlog.sqlite3
+```
+shows interesting data that is stored in the local database
+
+### last_boot_type
+I had a weird issue where on boot I had to manually create the file /tmp/last_boot_type and stop and start the vrmlogger service.  In /etc/rc.local I simply added:
+```
+svc -d /etc/service/vrmlogger
+touch /tmp/last_boot_type
+svc -u /etc/service/vrmlogger
+```
+
+### log files
+```
+cd /var/log/vrmlogger
+ls -l
+cat current
+```
+
+```
+cd /var/log/vedirect00
+ls -l
+cat current
+```
+
