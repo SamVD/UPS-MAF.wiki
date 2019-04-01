@@ -119,16 +119,16 @@ MainThread-vrmlogger: get_announce() => exception while opening /tmp/last_boot_t
 
 in the file `/var/log/vrmlogger/current`
 
-I can get it to work temporally with
+I can manually make it work after a reboot with:
 ```
 svc -d /etc/service/vrmlogger
 touch /tmp/last_boot_type
 svc -u /etc/service/vrmlogger
 ```
 
-But I haven't been able to work around the issue such that every time the Pi boots it works.
+But I haven't been able to resolve the issue such that every time the Pi boots it works.
 
-The relevant code seems to be in `svc -d /etc/service/vrmlogger/vrmlogger.py`:
+The relevant code seems to be in `/etc/service/vrmlogger/vrmlogger.py`:
 
 ```
         try:
@@ -142,6 +142,4 @@ The relevant code seems to be in `svc -d /etc/service/vrmlogger/vrmlogger.py`:
         except Exception, ex:
                 logger.error('get_announce() => exception while opening /tmp/last_boot_type: %s.' % ex)
                 boot_type = '-2'
-
-
 ```
